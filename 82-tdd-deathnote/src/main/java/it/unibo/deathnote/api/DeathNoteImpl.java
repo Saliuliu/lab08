@@ -1,7 +1,6 @@
 package it.unibo.deathnote.api;
 
 import java.util.List;
-import java.time.LocalTime;
 import java.util.ArrayList;
 
 public class DeathNoteImpl implements DeathNote{
@@ -12,13 +11,13 @@ public class DeathNoteImpl implements DeathNote{
 
     private class Human {
         private final String name;
-        private final LocalTime writeNameTime;
+        private final Long writeNameTime;
         private String cause;
         private String detail;
 
         private Human(String name){
             this.name = name;
-            this.writeNameTime = LocalTime.now();
+            this.writeNameTime = System.currentTimeMillis();
             this.cause = "";
             this.detail = "";
         }
@@ -52,7 +51,7 @@ public class DeathNoteImpl implements DeathNote{
         if (cause == null || writtenHuman.size() == 0) {
             throw new IllegalStateException("Cause cannot be null or there is no name in the DeathNote");
         }
-        if (writtenHuman.getLast().writeNameTime.plusNanos(40000000).compareTo(LocalTime.now()) >= 0) {
+        if ( (writtenHuman.getLast().writeNameTime) + 40 >= System.currentTimeMillis()) {
             this.writtenHuman.getLast().cause = cause;
             return true;
         }
@@ -63,7 +62,7 @@ public class DeathNoteImpl implements DeathNote{
         if (details == null || writtenHuman.size() == 0) {
             throw new IllegalStateException("Details cannot be null or there is no name in the DeathNote");
         }
-        if (writtenHuman.getLast().writeNameTime.plusNanos(6040000000L).compareTo(LocalTime.now()) >= 0) {
+        if ( (writtenHuman.getLast().writeNameTime) + 6040 >= System.currentTimeMillis()) {
             this.writtenHuman.getLast().detail = details;
             return true;
         }
